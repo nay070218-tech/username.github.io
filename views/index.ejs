@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قناة الفيديوهات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: #1a1a1a; min-height: 100vh; }
+        
+        .header {
+            background: #2d2d2d;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff4444;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .logo i { color: #ff4444; font-size: 2em; }
+        
+        .categories-bar {
+            background: #2d2d2d;
+            padding: 15px 20px;
+            margin-top: 70px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+        
+        .category-btn {
+            padding: 8px 20px;
+            background: #3d3d3d;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        
+        .category-btn.active {
+            background: #ff4444;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .video-card {
+            background: #2d2d2d;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 1px solid #3d3d3d;
+        }
+        
+        .video-card:hover {
+            transform: scale(1.02);
+            border-color: #ff4444;
+        }
+        
+        .video-preview {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            position: relative;
+        }
+        
+        video, img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        video {
+            display: block;
+        }
+        
+        img {
+            display: none;
+        }
+        
+        .video-card:hover img {
+            display: none;
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            z-index: 2;
+        }
+        
+        .info {
+            padding: 15px;
+            color: white;
+        }
+        
+        .title {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .watch-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .no-videos {
+            text-align: center;
+            padding: 50px;
+            background: #2d2d2d;
+            color: white;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>قناة الفيديوهات</h1>
+            </div>
+        </div>
+    </div>
+    
+    <div class="categories-bar">
+        <% categories.forEach(cat => { %>
+            <a href="/?cat=<%= cat.id %>" class="category-btn <%= currentCategory === cat.id ? 'active' : '' %>">
+                <i class="<%= cat.icon %>"></i>
+                <%= cat.name %>
+            </a>
+        <% }); %>
+    </div>
+    
+    <div class="container">
+        <% if (videos.length > 0) { %>
+            <div class="videos-grid">
+                <% videos.forEach(video => { %>
+                <div class="video-card" onclick="window.location.href='/watch/<%= video.name %>'">
+                    <div class="video-preview">
+                        <span class="category-badge">
+                            <%= video.categoryName %>
+                        </span>
+                        <video loop muted autoplay playsinline>
+                            <source src="<%= video.url %>#t=1" type="video/mp4">
+                        </video>
+                        <% if (video.thumbnail) { %>
+                            <img src="<%= video.thumbnail %>" style="display:none;">
+                        <% } %>
+                    </div>
+                    <div class="info">
+                        <h3 class="title"><%= video.title %></h3>
+                        <button class="watch-btn" onclick="event.stopPropagation(); window.location.href='/watch/<%= video.name %>'">
+                            <i class="fas fa-play"></i> مشاهدة
+                        </button>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+        <% } else { %>
+            <div class="no-videos">
+                <i class="fas fa-video-slash" style="font-size: 3em; margin-bottom: 20px;"></i>
+                <h2>لا توجد فيديوهات</h2>
+                <p>أرسل فيديو للبوت مع #حار أو #عراقي أو #عربية</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= video.title %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: #1a1a1a; min-height: 100vh; }
+        
+        .header {
+            background: #2d2d2d;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff4444;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            background: #3d3d3d;
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-tag {
+            background: #ff4444;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+        
+        .video-title {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .video-wrapper {
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        video {
+            width: 100%;
+            max-height: 70vh;
+            display: block;
+        }
+        
+        .video-info {
+            background: #2d2d2d;
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #3d3d3d;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .info-item i { color: #ff4444; }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .action-btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <a href="/?cat=<%= video.category %>" class="back-btn">
+                <i class="fas fa-arrow-right"></i> رجوع
+            </a>
+            <span class="category-tag">
+                <i class="fas fa-tag"></i> <%= video.categoryName %>
+            </span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h1 class="video-title"><%= video.title %></h1>
+        
+        <div class="video-wrapper">
+            <video controls autoplay>
+                <source src="<%= video.url %>" type="video/mp4">
+            </video>
+        </div>
+        
+        <div class="video-info">
+            <div class="info-item">
+                <i class="fas fa-folder"></i>
+                <span>التصنيف: <%= video.categoryName %></span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-database"></i>
+                <span>الحجم: <%= video.size %></span>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="window.location.reload()">
+                    <i class="fas fa-redo-alt"></i> إعادة
+                </button>
+                <button class="action-btn" onclick="window.location.href='/'">
+                    <i class="fas fa-home"></i> الرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
